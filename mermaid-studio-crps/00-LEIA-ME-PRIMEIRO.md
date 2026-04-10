@@ -1,4 +1,4 @@
-# Pacote de CRPs — Mermaid Studio Industrial
+﻿# Pacote de CRPs — Mermaid Studio Industrial
 
 Este pacote transforma o prompt original de `mermaid-renderer` em um produto utilizável: **um studio gráfico para importar vários arquivos `.mmd`, aplicar templates em lote, customizar cada diagrama e exportar com consistência visual**.
 
@@ -14,7 +14,6 @@ Padrão Vibecoding Industrial aplicado:
 - Toda decisão precisa ser verificável por comando, teste ou artefato gerado.
 - Todo comportamento persistido precisa ter contrato explícito.
 - Todo render precisa ser determinístico para o mesmo input + template + overrides.
-
 
 ## Estrutura deste pacote
 
@@ -34,6 +33,25 @@ Padrão Vibecoding Industrial aplicado:
 - `CRP-013-TESTES-E-QUALIDADE.md`
 - `CRP-014-OBSERVABILIDADE-E-AUDITABILIDADE.md`
 - `CRP-015-README-RUNBOOK.md`
+- `CRP-016-UX-ERRO-DIAGRAMA-NAO-SUPORTADO.md`
+- `CRP-017-SUPORTE-SEQUENCE-DIAGRAM.md`
+- `CRP-018-SUPORTE-CLASS-DIAGRAM.md`
+- `CRP-019-SUPORTE-STATE-DIAGRAM.md`
+- `CRP-020-SUPORTE-ER-DIAGRAM.md`
+- `CRP-021-SUPORTE-USER-JOURNEY.md`
+- `CRP-022-SUPORTE-GANTT.md`
+- `CRP-023-SUPORTE-PIE.md`
+- `CRP-024-SUPORTE-QUADRANT.md`
+- `CRP-025-SUPORTE-REQUIREMENT.md`
+- `CRP-026-SUPORTE-GITGRAPH.md`
+- `CRP-027-SUPORTE-MINDMAP.md`
+- `CRP-028-SUPORTE-TIMELINE.md`
+- `CRP-029-SUPORTE-SANKEY.md`
+- `CRP-030-SUPORTE-XYCHART.md`
+- `CRP-031-SUPORTE-BLOCK-BETA.md`
+- `CRP-032-SUPORTE-PACKET-BETA.md`
+- `CRP-033-SUPORTE-ARCHITECTURE-BETA.md`
+- `CRP-034-SUPORTE-KANBAN.md`
 - `CURSOR.md`
 
 ## Diretriz de produto

@@ -36,10 +36,16 @@ describe('batchImport', () => {
     expect(r.ok).toBe(true);
   });
 
-  it('validateMmdSource mostra mensagem amigável para sequenceDiagram', () => {
+  it('validateMmdSource aceita sequenceDiagram como tipo suportado', () => {
     const r = validateMmdSource('sequenceDiagram\nAlice->>Bob: hi\n', []);
+    expect(r.ok).toBe(true);
+    expect(r.kind).toBe('sequence');
+  });
+
+  it('validateMmdSource mostra mensagem amigável para tipos não suportados', () => {
+    const r = validateMmdSource('classDiagram\nA <|-- B\n', []);
     expect(r.ok).toBe(false);
-    expect(r.message).toContain('sequenceDiagram');
+    expect(r.message).toContain('classDiagram');
     expect(r.message).toContain('graph TD');
   });
 
@@ -57,6 +63,17 @@ describe('batchImport', () => {
     expect(out).toHaveLength(3);
     expect(out.filter((d) => d.status === 'ready')).toHaveLength(1);
     expect(out.filter((d) => d.status === 'error')).toHaveLength(2);
+  });
+
+  it('importEntries marca engine sequence-diagram para sequenceDiagram válido', async () => {
+    const used = new Set();
+    const [d] = await importEntries(
+      [{ name: 'seq.mmd', read: async () => 'sequenceDiagram\nAlice->>Bob: Hi\n' }],
+      used,
+      snap,
+    );
+    expect(d.status).toBe('ready');
+    expect(d.engine).toBe('sequence-diagram');
   });
 
   it('importa 50 entradas sintéticas sem falhas', async () => {

@@ -23,7 +23,7 @@ Este ficheiro na **raiz do repositório** cumpre o DoD do CRP-000. Os textos com
 15. CRP-014 — Observabilidade e auditabilidade ✅
 16. CRP-015 — README, runbook e material de operação ✅
 17. CRP-016 — UX de erro para diagrama nao suportado ✅
-18. CRP-017 — Suporte a Sequence Diagram
+18. CRP-017 — Suporte a Sequence Diagram ✅
 19. CRP-018 — Suporte a Class Diagram
 20. CRP-019 — Suporte a State Diagram
 21. CRP-020 — Suporte a Entity Relationship Diagram

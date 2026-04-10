@@ -24,11 +24,9 @@ export function Toolbar() {
 
   const exportSvg = () => {
     if (!selected || selected.status !== 'ready') return;
-    try {
-      downloadSingleSvg(selected, exportSuffix);
-    } catch {
+    void downloadSingleSvg(selected, exportSuffix).catch(() => {
       /* ignorar */
-    }
+    });
   };
 
   const exportPng = async () => {

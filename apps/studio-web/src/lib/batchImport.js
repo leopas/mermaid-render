@@ -45,7 +45,7 @@ export function ensureUniqueDiagramName(name, used) {
  */
 export function validateMmdSource(source, diagnostics) {
   if (typeof source !== 'string' || source.trim() === '') {
-    return { ok: false, message: 'Arquivo vazio ou só com espaços' };
+    return { ok: false, kind: 'unknown', message: 'Arquivo vazio ou só com espaços' };
   }
   const firstLine = source
     .split(/\r?\n/)
@@ -53,21 +53,46 @@ export function validateMmdSource(source, diagnostics) {
     .find((ln) => ln.length > 0);
   const firstToken = firstLine ? firstLine.split(/\s+/)[0] : '';
   if (firstToken === 'sequenceDiagram') {
+    return { ok: true, kind: 'sequence' };
+  }
+  if (
+    [
+      'classDiagram',
+      'stateDiagram',
+      'stateDiagram-v2',
+      'erDiagram',
+      'journey',
+      'gantt',
+      'pie',
+      'quadrantChart',
+      'requirementDiagram',
+      'gitGraph',
+      'mindmap',
+      'timeline',
+      'sankey-beta',
+      'xychart-beta',
+      'block-beta',
+      'packet-beta',
+      'architecture-beta',
+      'kanban',
+    ].includes(firstToken)
+  ) {
     return {
       ok: false,
       message:
-        '`sequenceDiagram` ainda não é suportado no MVP. Use apenas flowchart: graph TD, graph LR, graph BT ou graph RL.',
+        `\`${firstToken}\` ainda não é suportado no MVP. Use flowchart (graph TD, LR, BT, RL) ou sequenceDiagram.`,
+      kind: 'unsupported',
     };
   }
   try {
     parseFlowchart(source, diagnostics);
-    return { ok: true };
+    return { ok: true, kind: 'flowchart' };
   } catch (e) {
     const msg =
       typeof e === 'object' && e !== null && 'message' in e
         ? String(/** @type {{ message: string }} */ (e).message)
         : String(e);
-    return { ok: false, message: msg };
+    return { ok: false, kind: 'unknown', message: msg };
   }
 }
 
@@ -113,12 +138,13 @@ export async function entryToDiagram(entry, usedNames, defaultSnapshot) {
       overridePatch: {},
     });
   }
+  const engine = v.kind === 'sequence' ? 'sequence-diagram' : 'industrial-flowchart';
 
   return assertValidStudioDiagram({
     id: crypto.randomUUID(),
     name: uniqueName,
     source,
-    engine: 'industrial-flowchart',
+    engine,
     status: 'ready',
     errorMessage: undefined,
     effectiveTheme: structuredClone(defaultSnapshot.effectiveTheme),
