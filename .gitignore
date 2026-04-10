@@ -1,0 +1,29 @@
+node_modules/
+dist/
+build/
+*.local
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+npm-debug.log*
+.pnpm-debug.log*
+
+# SQLite (API em desenvolvimento)
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json

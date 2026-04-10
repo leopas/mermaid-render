@@ -1,0 +1,9 @@
+{
+  "name": "@mermaid-studio/api",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"process.exit(0)\"",
+    "lint": "python -m compileall app alembic -q",
+    "test": "python -m pytest tests -q"
+  }
+}

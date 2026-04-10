@@ -1,0 +1,26 @@
+{
+  "name": "mermaid-studio",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/studio-web",
+    "build": "npm run build -ws --if-present",
+    "test": "npm run test -ws --if-present",
+    "test:coverage": "npm run test:coverage -w @mermaid-studio/renderer-core && npm run test:coverage -w @mermaid-studio/template-engine",
+    "lint": "npm run lint -ws --if-present",
+    "typecheck:noop": "node -e \"process.exit(0)\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.16.0",
+    "eslint": "^9.16.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.14",
+    "globals": "^15.13.0",
+    "vitest": "^3.0.0"
+  }
+}

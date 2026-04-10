@@ -1,0 +1,155 @@
+{
+  "$ref": "#/definitions/OverridePatch",
+  "definitions": {
+    "OverridePatch": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "const": "flowchart"
+        },
+        "version": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "canvas": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "string"
+            },
+            "padding": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "node": {
+          "type": "object",
+          "properties": {
+            "fill": {
+              "type": "string"
+            },
+            "border": {
+              "type": "string"
+            },
+            "borderWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "borderRadius": {
+              "type": "number",
+              "minimum": 0
+            },
+            "paddingX": {
+              "type": "number",
+              "minimum": 0
+            },
+            "paddingY": {
+              "type": "number",
+              "minimum": 0
+            },
+            "maxWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "wrapPolicy": {
+              "type": "string",
+              "enum": [
+                "wrap",
+                "expand",
+                "truncate"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "font": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sizeTitle": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "sizeBody": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "colorTitle": {
+              "type": "string"
+            },
+            "colorBody": {
+              "type": "string"
+            },
+            "lineHeight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "edge": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "labelColor": {
+              "type": "string"
+            },
+            "labelPaddingX": {
+              "type": "number",
+              "minimum": 0
+            },
+            "labelPaddingY": {
+              "type": "number",
+              "minimum": 0
+            },
+            "labelRadius": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "layout": {
+          "type": "object",
+          "properties": {
+            "layerGap": {
+              "type": "number",
+              "minimum": 0
+            },
+            "nodeGap": {
+              "type": "number",
+              "minimum": 0
+            },
+            "wrapPolicy": {
+              "type": "string",
+              "enum": [
+                "wrap",
+                "expand",
+                "truncate"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

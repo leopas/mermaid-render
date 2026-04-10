@@ -1,0 +1,1 @@
+"""Mermaid Studio API (FastAPI)."""

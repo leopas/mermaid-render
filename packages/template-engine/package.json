@@ -1,0 +1,21 @@
+{
+  "name": "@mermaid-studio/template-engine",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "node -e \"process.exit(0)\"",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@mermaid-studio/shared-schemas": "file:../shared-schemas",
+    "js-sha256": "^0.11.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@mermaid-studio/renderer-core": "file:../renderer-core",
+    "@vitest/coverage-v8": "^3.2.4"
+  }
+}

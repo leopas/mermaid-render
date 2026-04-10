@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Instalar dependências Node
+        run: npm ci
+
+      - name: Gerar JSON Schema (shared-schemas)
+        run: npm run build -w @mermaid-studio/shared-schemas
+
+      - name: Lint (workspaces)
+        run: npm run lint
+
+      - name: Testes Node (Vitest)
+        run: npm run test
+
+      - name: Cobertura (renderer-core + template-engine)
+        run: npm run test:coverage
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Testes API (pytest)
+        run: |
+          pip install -r services/api/requirements.txt
+          python -m pytest services/api/tests -q

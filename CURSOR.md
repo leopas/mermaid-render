@@ -1,0 +1,75 @@
+# CURSOR — Ordem de execução dos CRPs
+
+Este ficheiro na **raiz do repositório** cumpre o DoD do CRP-000. Os textos completos de cada CRP estão em [`mermaid-studio-crps/`](./mermaid-studio-crps/).
+
+**Documentação canónica:** [`README.md`](./README.md), [`docs/RUNBOOK.md`](./docs/RUNBOOK.md), [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), [`docs/SCOPE.md`](./docs/SCOPE.md), [`docs/CONTRACTS.md`](./docs/CONTRACTS.md), [`docs/SMOKE.md`](./docs/SMOKE.md).
+
+## Ordem obrigatória
+
+1. CRP-000 — Contexto global e decisões de arquitetura ✅
+2. CRP-001 — Monorepo scaffolding ✅
+3. CRP-002 — Renderer core isomórfico ✅
+4. CRP-003 — Autosize, wrap e overflow control ✅
+5. CRP-004 — Template engine ✅
+6. CRP-005 — Importador batch de ficheiros `.mmd` ✅
+7. CRP-006 — Studio UI e workspace principal ✅
+8. CRP-007 — Painel de propriedades e overrides por diagrama ✅
+9. CRP-008 — Aplicação em lote e variações ✅
+10. CRP-009 — Exportador, PNG/SVG e pipeline de saída ✅
+11. CRP-010 — Persistência local first ✅
+12. CRP-011 — Backend Python FastAPI ✅
+13. CRP-012 — Contratos, schemas e validação ✅
+14. CRP-013 — Testes, gates e qualidade ✅
+15. CRP-014 — Observabilidade e auditabilidade ✅
+16. CRP-015 — README, runbook e material de operação ✅
+
+## Regra operacional
+
+- Um CRP de cada vez.
+- Não saltar dependências.
+- Não reescrever a arquitetura no meio da esteira.
+- Toda alteração deve citar ficheiros tocados.
+- Toda alteração deve terminar com verificação objetiva.
+
+## Comandos de verificação por fase
+
+### Base
+
+```bash
+npm install
+npm run lint
+npm run test
+```
+
+### Frontend
+
+```bash
+npm run dev -w apps/studio-web
+```
+
+### Backend
+
+```bash
+cd services/api
+uvicorn app.main:app --reload
+```
+
+### Smoke final
+
+1. Importar 5 ficheiros `.mmd`
+2. Aplicar template default em todos
+3. Customizar 1 diagrama
+4. Exportar SVG de todos
+5. Exportar PNG de 1 diagrama
+6. Recarregar página e confirmar persistência
+7. Guardar projeto no backend opcional
+
+## Critério de pronto do produto
+
+- Importa vários `.mmd`
+- Aplica template em lote
+- Permite override por diagrama
+- Não deixa texto escapar da caixa nos casos de teste
+- Exporta SVG e PNG
+- Persiste localmente
+- Liga opcionalmente ao backend FastAPI
