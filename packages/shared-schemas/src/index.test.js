@@ -13,6 +13,7 @@ import {
 describe('shared-schemas enums', () => {
   it('aceita valores canónicos', () => {
     expect(engineSchema.parse('industrial-flowchart')).toBe('industrial-flowchart');
+    expect(engineSchema.parse('sequence-diagram')).toBe('sequence-diagram');
     expect(diagramStatusSchema.parse('ready')).toBe('ready');
     expect(renderFormatSchema.parse('both')).toBe('both');
     expect(renderStatusSchema.parse('queued')).toBe('queued');

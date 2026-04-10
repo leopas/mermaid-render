@@ -215,6 +215,15 @@ body {
   min-height: 0;
 }
 
+.workspace--preview-full .diagram-list,
+.workspace--preview-full .inspector {
+  display: none;
+}
+
+.workspace--preview-full .preview-canvas {
+  flex: 1;
+}
+
 .diagram-list {
   width: 240px;
   flex-shrink: 0;

@@ -1,9 +1,9 @@
-import { useMemo, useRef, useEffect, useState } from 'react';
-import { renderDiagram } from '@mermaid-studio/renderer-core';
+import { useRef, useEffect, useState } from 'react';
 import { useStudioStore } from '../store/useStudioStore.js';
 import { downloadSinglePng, downloadSingleSvg } from '../lib/exportPipeline.js';
 import { ImportDropzone } from './ImportDropzone.jsx';
 import { IMPORT_INPUT_ID } from './Toolbar.jsx';
+import { renderDiagramAny } from '../lib/renderDiagramAny.js';
 
 export function PreviewCanvas() {
   const diagrams = useStudioStore((s) => s.diagrams);
@@ -28,21 +28,39 @@ export function PreviewCanvas() {
     return () => ro.disconnect();
   }, []);
 
-  const preview = useMemo(() => {
-    if (!d || d.status !== 'ready' || !d.effectiveTheme) {
-      return { svg: '', layout: null, parseError: null };
-    }
-    try {
-      const r = renderDiagram({
-        source: d.source,
-        template: d.effectiveTheme,
-      });
-      return { svg: r.svg, layout: r.layout, parseError: null };
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      return { svg: '', layout: null, parseError: msg };
-    }
-  }, [d?.id, d?.source, d?.status, d?.effectiveTheme]); // eslint-disable-line react-hooks/exhaustive-deps -- campos explícitos vs. referência de `d`
+  const [preview, setPreview] = useState({
+    svg: '',
+    layout: null,
+    parseError: null,
+  });
+
+  useEffect(() => {
+    let canceled = false;
+    void (async () => {
+      if (!d || d.status !== 'ready') {
+        if (!canceled) setPreview({ svg: '', layout: null, parseError: null });
+        return;
+      }
+      try {
+        const r = await renderDiagramAny({
+          source: d.source,
+          engine: d.engine,
+          effectiveTheme: d.effectiveTheme,
+        });
+        if (!canceled) {
+          setPreview({ svg: r.svg, layout: r.layout, parseError: null });
+        }
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        if (!canceled) {
+          setPreview({ svg: '', layout: null, parseError: msg });
+        }
+      }
+    })();
+    return () => {
+      canceled = true;
+    };
+  }, [d?.id, d?.source, d?.status, d?.engine, d?.effectiveTheme]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const { svg, layout, parseError } = preview;
 
@@ -51,7 +69,8 @@ export function PreviewCanvas() {
       ? Math.min(viewportSize.w / layout.canvasW, viewportSize.h / layout.canvasH) * 0.94
       : 1;
 
-  const scale = ui.fitMode ? fitScale : ui.zoom / 100;
+  const userZoom = Math.max(0.25, Math.min(3, ui.zoom / 100));
+  const scale = ui.fitMode ? fitScale * userZoom : userZoom;
 
   const gridClass = ui.showGrid ? ' preview-canvas__viewport--grid' : '';
 
@@ -103,7 +122,10 @@ export function PreviewCanvas() {
         <button
           type="button"
           className="preview-canvas__quick-btn"
-          onClick={() => d && downloadSingleSvg(d, exportSuffix)}
+          onClick={() => {
+            if (!d) return;
+            void downloadSingleSvg(d, exportSuffix);
+          }}
         >
           Descarregar SVG
         </button>

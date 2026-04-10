@@ -1,5 +1,5 @@
 /**
- * Subset flowchart: graph TD|LR|TB|RL|BT, ID["label"], -->, ---, |label|.
+ * Subset flowchart: graph|flowchart TD|LR|TB|RL|BT, ID["label"], -->, ---, |label|.
  * Ignora subgraph/end/classDef/style/click e comentários %%.
  */
 
@@ -136,7 +136,7 @@ export function parseFlowchart(source, diagnostics) {
 
     if (IGNORE_LINE.test(line)) continue;
 
-    const gh = line.match(/^\s*graph\s+(TD|LR|TB|RL|BT)\s*$/i);
+    const gh = line.match(/^\s*(?:graph|flowchart)\s+(TD|LR|TB|RL|BT)\s*$/i);
     if (gh) {
       direction = gh[1].toUpperCase();
       headerFound = true;
@@ -144,9 +144,13 @@ export function parseFlowchart(source, diagnostics) {
     }
 
     if (!headerFound) {
-      throw new RenderError(ErrorCodes.MISSING_GRAPH_HEADER, 'Cabeçalho graph TD|LR|TB|RL|BT em falta', {
+      throw new RenderError(
+        ErrorCodes.MISSING_GRAPH_HEADER,
+        'Cabeçalho graph|flowchart TD|LR|TB|RL|BT em falta',
+        {
         line: i + 1,
-      });
+        },
+      );
     }
 
     const stmts = line.includes(';')
@@ -182,10 +186,10 @@ export function parseFlowchart(source, diagnostics) {
         continue;
       }
 
-      if (/^\s*graph\s+/i.test(stmt)) {
+      if (/^\s*(?:graph|flowchart)\s+/i.test(stmt)) {
         diagnostics.push({
           code: 'IGNORED',
-          message: 'Segundo cabeçalho graph ignorado',
+          message: 'Segundo cabeçalho graph|flowchart ignorado',
           line: i + 1,
         });
       }
@@ -193,7 +197,7 @@ export function parseFlowchart(source, diagnostics) {
   }
 
   if (!headerFound) {
-    throw new RenderError(ErrorCodes.MISSING_GRAPH_HEADER, 'Cabeçalho graph TD|LR|TB|RL|BT em falta');
+    throw new RenderError(ErrorCodes.MISSING_GRAPH_HEADER, 'Cabeçalho graph|flowchart TD|LR|TB|RL|BT em falta');
   }
 
   /** @type {Map<string, string>} */

@@ -24,6 +24,7 @@ const defaultUi = () => ({
   zoom: 100,
   fitMode: true,
   showGrid: false,
+  previewFullscreen: false,
   exportSuffix: '',
 });
 
