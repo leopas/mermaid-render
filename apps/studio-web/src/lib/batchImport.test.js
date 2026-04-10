@@ -36,6 +36,13 @@ describe('batchImport', () => {
     expect(r.ok).toBe(true);
   });
 
+  it('validateMmdSource mostra mensagem amigável para sequenceDiagram', () => {
+    const r = validateMmdSource('sequenceDiagram\nAlice->>Bob: hi\n', []);
+    expect(r.ok).toBe(false);
+    expect(r.message).toContain('sequenceDiagram');
+    expect(r.message).toContain('graph TD');
+  });
+
   it('importEntries não interrompe por um erro', async () => {
     const used = new Set();
     const out = await importEntries(

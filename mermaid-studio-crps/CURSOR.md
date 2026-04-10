@@ -1,4 +1,4 @@
-# CURSOR — Ordem de Execução dos CRPs
+﻿# CURSOR — Ordem de Execução dos CRPs
 
 **Canónico (DoD CRP-000):** [`CURSOR.md` na raiz do repositório](../CURSOR.md) e documentação em [`docs/`](../docs/).
 
@@ -19,6 +19,25 @@
 14. CRP-013 — Testes, Gates e Qualidade ✅
 15. CRP-014 — Observabilidade e Auditabilidade ✅
 16. CRP-015 — README, Runbook e Material de Operação ✅
+17. CRP-016 — UX de erro para diagrama nao suportado ✅
+18. CRP-017 — Suporte a Sequence Diagram
+19. CRP-018 — Suporte a Class Diagram
+20. CRP-019 — Suporte a State Diagram
+21. CRP-020 — Suporte a Entity Relationship Diagram
+22. CRP-021 — Suporte a User Journey Diagram
+23. CRP-022 — Suporte a Gantt Diagram
+24. CRP-023 — Suporte a Pie Chart
+25. CRP-024 — Suporte a Quadrant Chart
+26. CRP-025 — Suporte a Requirement Diagram
+27. CRP-026 — Suporte a GitGraph
+28. CRP-027 — Suporte a Mindmap
+29. CRP-028 — Suporte a Timeline
+30. CRP-029 — Suporte a Sankey
+31. CRP-030 — Suporte a XY Chart
+32. CRP-031 — Suporte a Block Diagram (beta)
+33. CRP-032 — Suporte a Packet Diagram (beta)
+34. CRP-033 — Suporte a Architecture Diagram (beta)
+35. CRP-034 — Suporte a Kanban
 
 ## Regra operacional
 - Um CRP por vez.
@@ -26,6 +45,14 @@
 - Não reescrever arquitetura no meio da esteira.
 - Toda mudança deve citar arquivos tocados.
 - Toda mudança deve terminar com verificação objetiva.
+
+## Regra Git por CRP executado
+1. Criar branch dedicada: `crp-0xx-slug-curto`.
+2. Implementar apenas o escopo do CRP.
+3. Rodar validações mínimas do CRP (lint/testes/smoke específico).
+4. Fazer commit com mensagem iniciando por `CRP-0xx:`.
+5. Fazer push da branch: `git push -u origin <branch>`.
+6. Abrir PR para `main` com checklist DoD do CRP.
 
 ## Comando de verificação por fase
 

@@ -47,6 +47,18 @@ export function validateMmdSource(source, diagnostics) {
   if (typeof source !== 'string' || source.trim() === '') {
     return { ok: false, message: 'Arquivo vazio ou só com espaços' };
   }
+  const firstLine = source
+    .split(/\r?\n/)
+    .map((ln) => ln.trim())
+    .find((ln) => ln.length > 0);
+  const firstToken = firstLine ? firstLine.split(/\s+/)[0] : '';
+  if (firstToken === 'sequenceDiagram') {
+    return {
+      ok: false,
+      message:
+        '`sequenceDiagram` ainda não é suportado no MVP. Use apenas flowchart: graph TD, graph LR, graph BT ou graph RL.',
+    };
+  }
   try {
     parseFlowchart(source, diagnostics);
     return { ok: true };
