@@ -27,6 +27,15 @@ describe('parseFlowchart', () => {
     expect(ast.edges[1]).toMatchObject({ from: 'B', to: 'C' });
   });
 
+  it('aceita cabeçalho flowchart LR', () => {
+    const src = `flowchart LR
+    A --> B
+    `;
+    const ast = parseFlowchart(src, []);
+    expect(ast.direction).toBe('LR');
+    expect(ast.edges).toHaveLength(1);
+  });
+
   it('suporta --- tracejado', () => {
     const src = `graph TD
     A --- B

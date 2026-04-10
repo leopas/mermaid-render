@@ -80,7 +80,7 @@ export function validateMmdSource(source, diagnostics) {
     return {
       ok: false,
       message:
-        `\`${firstToken}\` ainda não é suportado no MVP. Use flowchart (graph TD, LR, BT, RL) ou sequenceDiagram.`,
+        `\`${firstToken}\` ainda não é suportado no MVP. Use flowchart (graph|flowchart TD, LR, BT, RL) ou sequenceDiagram.`,
       kind: 'unsupported',
     };
   }

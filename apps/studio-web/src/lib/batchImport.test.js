@@ -36,6 +36,12 @@ describe('batchImport', () => {
     expect(r.ok).toBe(true);
   });
 
+  it('validateMmdSource aceita cabeçalho flowchart LR', () => {
+    const r = validateMmdSource('flowchart LR\nA --> B\n', []);
+    expect(r.ok).toBe(true);
+    expect(r.kind).toBe('flowchart');
+  });
+
   it('validateMmdSource aceita sequenceDiagram como tipo suportado', () => {
     const r = validateMmdSource('sequenceDiagram\nAlice->>Bob: hi\n', []);
     expect(r.ok).toBe(true);
@@ -46,7 +52,7 @@ describe('batchImport', () => {
     const r = validateMmdSource('classDiagram\nA <|-- B\n', []);
     expect(r.ok).toBe(false);
     expect(r.message).toContain('classDiagram');
-    expect(r.message).toContain('graph TD');
+    expect(r.message).toContain('flowchart');
   });
 
   it('importEntries não interrompe por um erro', async () => {
