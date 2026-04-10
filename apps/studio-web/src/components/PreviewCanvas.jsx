@@ -69,7 +69,8 @@ export function PreviewCanvas() {
       ? Math.min(viewportSize.w / layout.canvasW, viewportSize.h / layout.canvasH) * 0.94
       : 1;
 
-  const scale = ui.fitMode ? fitScale : ui.zoom / 100;
+  const userZoom = Math.max(0.25, Math.min(3, ui.zoom / 100));
+  const scale = ui.fitMode ? fitScale * userZoom : userZoom;
 
   const gridClass = ui.showGrid ? ' preview-canvas__viewport--grid' : '';
 

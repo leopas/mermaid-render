@@ -1,14 +1,14 @@
-# CRP-031 - Suporte a Block Diagram (beta)
+# CRP-030 - Suporte a Timeline
 
 **Status:** [ ] Pendente  
-**Depende de:** CRP-030  
+**Depende de:** CRP-028  
 **Estimativa:** 180 min
 
 ## Objetivo
-Adicionar suporte de ponta a ponta ao tipo de diagrama `block-beta`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
+Adicionar suporte de ponta a ponta ao tipo de diagrama `timeline`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
 
 ## Escopo
-- Parser/normalizacao para `block-beta`
+- Parser/normalizacao para `timeline`
 - Layout/render no `renderer-core` com comportamento deterministico
 - Preview no `studio-web`
 - Contratos/schemas (`shared-schemas`) para o novo tipo
@@ -22,16 +22,16 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `block-beta`, cobrindo im
 - Regras de UX para fallback quando recurso nao suportado
 
 ## Backend - mudancas minimas
-- Pydantic/JSON Schema aceitam o tipo `block-beta`
+- Pydantic/JSON Schema aceitam o tipo `timeline`
 - Endpoints de projetos/diagramas validam e armazenam metadados relevantes
 - Historico de render/export mantem rastreabilidade por tipo
 
 ## Casos minimos obrigatorios
-- blocks
-- groups
+- title
+- sections
+- items
 - labels
 - spacing
-- basic layout
 
 ## Regras obrigatorias
 1. Nao regredir `flowchart` ja suportado.
@@ -40,10 +40,10 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `block-beta`, cobrindo im
 4. Testes automaticos novos para parser, import, preview e export.
 
 ## Branch padrao
-`crp-031-suporte-block-beta`
+`crp-028-suporte-timeline`
 
 ## DoD - Definition of Done
-- [ ] Import de `block-beta` funciona com erro amigavel quando invalido
+- [ ] Import de `timeline` funciona com erro amigavel quando invalido
 - [ ] Preview renderiza no studio sem quebrar outros tipos
 - [ ] Export SVG/PNG funciona para o tipo
 - [ ] Backend valida/persiste e responde via API

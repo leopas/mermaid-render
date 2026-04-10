@@ -143,15 +143,22 @@ export function Toolbar() {
           />
           Ajustar à vista
         </label>
+        <label className="toolbar__zoom-label">
+          <input
+            type="checkbox"
+            checked={Boolean(ui.previewFullscreen)}
+            onChange={(e) => setUi({ previewFullscreen: e.target.checked })}
+          />
+          Preview em tela cheia
+        </label>
         <label className="toolbar__zoom-slider">
           Zoom
           <input
             type="range"
-            min={50}
-            max={200}
-            step={5}
+            min={25}
+            max={300}
+            step={1}
             value={ui.zoom}
-            disabled={ui.fitMode}
             onChange={(e) => setUi({ zoom: Number(e.target.value) })}
           />
           <span className="toolbar__zoom-value">{ui.zoom}%</span>

@@ -1,14 +1,14 @@
-# CRP-033 - Suporte a Architecture Diagram (beta)
+# CRP-023 - Suporte a User Journey Diagram
 
 **Status:** [ ] Pendente  
-**Depende de:** CRP-032  
+**Depende de:** CRP-021  
 **Estimativa:** 180 min
 
 ## Objetivo
-Adicionar suporte de ponta a ponta ao tipo de diagrama `architecture-beta`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
+Adicionar suporte de ponta a ponta ao tipo de diagrama `journey`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
 
 ## Escopo
-- Parser/normalizacao para `architecture-beta`
+- Parser/normalizacao para `journey`
 - Layout/render no `renderer-core` com comportamento deterministico
 - Preview no `studio-web`
 - Contratos/schemas (`shared-schemas`) para o novo tipo
@@ -22,16 +22,16 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `architecture-beta`, cobr
 - Regras de UX para fallback quando recurso nao suportado
 
 ## Backend - mudancas minimas
-- Pydantic/JSON Schema aceitam o tipo `architecture-beta`
+- Pydantic/JSON Schema aceitam o tipo `journey`
 - Endpoints de projetos/diagramas validam e armazenam metadados relevantes
 - Historico de render/export mantem rastreabilidade por tipo
 
 ## Casos minimos obrigatorios
-- services
-- groups
-- edges
-- icon placeholders
-- theme mapping
+- sections
+- tasks
+- scores
+- actors
+- deterministic render
 
 ## Regras obrigatorias
 1. Nao regredir `flowchart` ja suportado.
@@ -40,10 +40,10 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `architecture-beta`, cobr
 4. Testes automaticos novos para parser, import, preview e export.
 
 ## Branch padrao
-`crp-033-suporte-architecture-beta`
+`crp-021-suporte-user-journey`
 
 ## DoD - Definition of Done
-- [ ] Import de `architecture-beta` funciona com erro amigavel quando invalido
+- [ ] Import de `journey` funciona com erro amigavel quando invalido
 - [ ] Preview renderiza no studio sem quebrar outros tipos
 - [ ] Export SVG/PNG funciona para o tipo
 - [ ] Backend valida/persiste e responde via API

@@ -1,14 +1,14 @@
-# CRP-021 - Suporte a User Journey Diagram
+# CRP-024 - Suporte a Gantt Diagram
 
 **Status:** [ ] Pendente  
-**Depende de:** CRP-020  
+**Depende de:** CRP-022  
 **Estimativa:** 180 min
 
 ## Objetivo
-Adicionar suporte de ponta a ponta ao tipo de diagrama `journey`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
+Adicionar suporte de ponta a ponta ao tipo de diagrama `gantt`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
 
 ## Escopo
-- Parser/normalizacao para `journey`
+- Parser/normalizacao para `gantt`
 - Layout/render no `renderer-core` com comportamento deterministico
 - Preview no `studio-web`
 - Contratos/schemas (`shared-schemas`) para o novo tipo
@@ -22,16 +22,16 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `journey`, cobrindo impor
 - Regras de UX para fallback quando recurso nao suportado
 
 ## Backend - mudancas minimas
-- Pydantic/JSON Schema aceitam o tipo `journey`
+- Pydantic/JSON Schema aceitam o tipo `gantt`
 - Endpoints de projetos/diagramas validam e armazenam metadados relevantes
 - Historico de render/export mantem rastreabilidade por tipo
 
 ## Casos minimos obrigatorios
+- title/dateFormat
 - sections
 - tasks
-- scores
-- actors
-- deterministic render
+- milestones
+- basic dependencies
 
 ## Regras obrigatorias
 1. Nao regredir `flowchart` ja suportado.
@@ -40,10 +40,10 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `journey`, cobrindo impor
 4. Testes automaticos novos para parser, import, preview e export.
 
 ## Branch padrao
-`crp-021-suporte-user-journey`
+`crp-022-suporte-gantt`
 
 ## DoD - Definition of Done
-- [ ] Import de `journey` funciona com erro amigavel quando invalido
+- [ ] Import de `gantt` funciona com erro amigavel quando invalido
 - [ ] Preview renderiza no studio sem quebrar outros tipos
 - [ ] Export SVG/PNG funciona para o tipo
 - [ ] Backend valida/persiste e responde via API

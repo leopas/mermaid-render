@@ -1,14 +1,14 @@
-# CRP-025 - Suporte a Requirement Diagram
+# CRP-025 - Suporte a Pie Chart
 
 **Status:** [ ] Pendente  
-**Depende de:** CRP-024  
+**Depende de:** CRP-023  
 **Estimativa:** 180 min
 
 ## Objetivo
-Adicionar suporte de ponta a ponta ao tipo de diagrama `requirementDiagram`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
+Adicionar suporte de ponta a ponta ao tipo de diagrama `pie`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
 
 ## Escopo
-- Parser/normalizacao para `requirementDiagram`
+- Parser/normalizacao para `pie`
 - Layout/render no `renderer-core` com comportamento deterministico
 - Preview no `studio-web`
 - Contratos/schemas (`shared-schemas`) para o novo tipo
@@ -22,16 +22,16 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `requirementDiagram`, cob
 - Regras de UX para fallback quando recurso nao suportado
 
 ## Backend - mudancas minimas
-- Pydantic/JSON Schema aceitam o tipo `requirementDiagram`
+- Pydantic/JSON Schema aceitam o tipo `pie`
 - Endpoints de projetos/diagramas validam e armazenam metadados relevantes
 - Historico de render/export mantem rastreabilidade por tipo
 
 ## Casos minimos obrigatorios
-- requirements
-- elements
-- relations
-- types
-- status
+- labels
+- values
+- showData
+- legend
+- base styles
 
 ## Regras obrigatorias
 1. Nao regredir `flowchart` ja suportado.
@@ -40,10 +40,10 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `requirementDiagram`, cob
 4. Testes automaticos novos para parser, import, preview e export.
 
 ## Branch padrao
-`crp-025-suporte-requirement`
+`crp-023-suporte-pie`
 
 ## DoD - Definition of Done
-- [ ] Import de `requirementDiagram` funciona com erro amigavel quando invalido
+- [ ] Import de `pie` funciona com erro amigavel quando invalido
 - [ ] Preview renderiza no studio sem quebrar outros tipos
 - [ ] Export SVG/PNG funciona para o tipo
 - [ ] Backend valida/persiste e responde via API

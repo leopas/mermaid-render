@@ -1,14 +1,14 @@
-# CRP-022 - Suporte a Gantt Diagram
+# CRP-036 - Suporte a Kanban
 
 **Status:** [ ] Pendente  
-**Depende de:** CRP-021  
+**Depende de:** CRP-034  
 **Estimativa:** 180 min
 
 ## Objetivo
-Adicionar suporte de ponta a ponta ao tipo de diagrama `gantt`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
+Adicionar suporte de ponta a ponta ao tipo de diagrama `kanban`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
 
 ## Escopo
-- Parser/normalizacao para `gantt`
+- Parser/normalizacao para `kanban`
 - Layout/render no `renderer-core` com comportamento deterministico
 - Preview no `studio-web`
 - Contratos/schemas (`shared-schemas`) para o novo tipo
@@ -22,16 +22,16 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `gantt`, cobrindo import,
 - Regras de UX para fallback quando recurso nao suportado
 
 ## Backend - mudancas minimas
-- Pydantic/JSON Schema aceitam o tipo `gantt`
+- Pydantic/JSON Schema aceitam o tipo `kanban`
 - Endpoints de projetos/diagramas validam e armazenam metadados relevantes
 - Historico de render/export mantem rastreabilidade por tipo
 
 ## Casos minimos obrigatorios
-- title/dateFormat
-- sections
-- tasks
-- milestones
-- basic dependencies
+- columns
+- cards
+- basic swimlanes
+- labels
+- ordering
 
 ## Regras obrigatorias
 1. Nao regredir `flowchart` ja suportado.
@@ -40,10 +40,10 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `gantt`, cobrindo import,
 4. Testes automaticos novos para parser, import, preview e export.
 
 ## Branch padrao
-`crp-022-suporte-gantt`
+`crp-034-suporte-kanban`
 
 ## DoD - Definition of Done
-- [ ] Import de `gantt` funciona com erro amigavel quando invalido
+- [ ] Import de `kanban` funciona com erro amigavel quando invalido
 - [ ] Preview renderiza no studio sem quebrar outros tipos
 - [ ] Export SVG/PNG funciona para o tipo
 - [ ] Backend valida/persiste e responde via API

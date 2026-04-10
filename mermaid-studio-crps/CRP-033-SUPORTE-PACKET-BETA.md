@@ -1,14 +1,14 @@
-# CRP-034 - Suporte a Kanban
+# CRP-034 - Suporte a Packet Diagram (beta)
 
 **Status:** [ ] Pendente  
-**Depende de:** CRP-033  
+**Depende de:** CRP-032  
 **Estimativa:** 180 min
 
 ## Objetivo
-Adicionar suporte de ponta a ponta ao tipo de diagrama `kanban`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
+Adicionar suporte de ponta a ponta ao tipo de diagrama `packet-beta`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
 
 ## Escopo
-- Parser/normalizacao para `kanban`
+- Parser/normalizacao para `packet-beta`
 - Layout/render no `renderer-core` com comportamento deterministico
 - Preview no `studio-web`
 - Contratos/schemas (`shared-schemas`) para o novo tipo
@@ -22,16 +22,16 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `kanban`, cobrindo import
 - Regras de UX para fallback quando recurso nao suportado
 
 ## Backend - mudancas minimas
-- Pydantic/JSON Schema aceitam o tipo `kanban`
+- Pydantic/JSON Schema aceitam o tipo `packet-beta`
 - Endpoints de projetos/diagramas validam e armazenam metadados relevantes
 - Historico de render/export mantem rastreabilidade por tipo
 
 ## Casos minimos obrigatorios
-- columns
-- cards
-- basic swimlanes
+- packets
+- fields
+- sizes
+- nesting
 - labels
-- ordering
 
 ## Regras obrigatorias
 1. Nao regredir `flowchart` ja suportado.
@@ -40,10 +40,10 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `kanban`, cobrindo import
 4. Testes automaticos novos para parser, import, preview e export.
 
 ## Branch padrao
-`crp-034-suporte-kanban`
+`crp-032-suporte-packet-beta`
 
 ## DoD - Definition of Done
-- [ ] Import de `kanban` funciona com erro amigavel quando invalido
+- [ ] Import de `packet-beta` funciona com erro amigavel quando invalido
 - [ ] Preview renderiza no studio sem quebrar outros tipos
 - [ ] Export SVG/PNG funciona para o tipo
 - [ ] Backend valida/persiste e responde via API

@@ -17,5 +17,10 @@ describe('App', () => {
       expect(screen.getByText(/mermaid studio/i)).toBeDefined();
     });
     expect(screen.getByText(/importar diagramas \.mmd/i)).toBeDefined();
+    expect(screen.getByRole('group', { name: /zoom do preview/i })).toBeDefined();
+    expect(screen.getByRole('checkbox', { name: /preview em tela cheia/i })).toBeDefined();
+    const zoom = screen.getByRole('slider');
+    expect(zoom.getAttribute('min')).toBe('25');
+    expect(zoom.getAttribute('max')).toBe('300');
   });
 });

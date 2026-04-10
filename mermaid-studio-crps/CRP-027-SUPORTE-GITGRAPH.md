@@ -1,14 +1,14 @@
-# CRP-029 - Suporte a Sankey
+# CRP-028 - Suporte a GitGraph
 
 **Status:** [ ] Pendente  
-**Depende de:** CRP-028  
+**Depende de:** CRP-026  
 **Estimativa:** 180 min
 
 ## Objetivo
-Adicionar suporte de ponta a ponta ao tipo de diagrama `sankey-beta`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
+Adicionar suporte de ponta a ponta ao tipo de diagrama `gitGraph`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
 
 ## Escopo
-- Parser/normalizacao para `sankey-beta`
+- Parser/normalizacao para `gitGraph`
 - Layout/render no `renderer-core` com comportamento deterministico
 - Preview no `studio-web`
 - Contratos/schemas (`shared-schemas`) para o novo tipo
@@ -22,16 +22,16 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `sankey-beta`, cobrindo i
 - Regras de UX para fallback quando recurso nao suportado
 
 ## Backend - mudancas minimas
-- Pydantic/JSON Schema aceitam o tipo `sankey-beta`
+- Pydantic/JSON Schema aceitam o tipo `gitGraph`
 - Endpoints de projetos/diagramas validam e armazenam metadados relevantes
 - Historico de render/export mantem rastreabilidade por tipo
 
 ## Casos minimos obrigatorios
-- nodes
-- links
-- weights
-- aggregation
-- visual fallback
+- commit
+- branch
+- checkout
+- merge
+- cherry-pick
 
 ## Regras obrigatorias
 1. Nao regredir `flowchart` ja suportado.
@@ -40,10 +40,10 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `sankey-beta`, cobrindo i
 4. Testes automaticos novos para parser, import, preview e export.
 
 ## Branch padrao
-`crp-029-suporte-sankey`
+`crp-026-suporte-gitgraph`
 
 ## DoD - Definition of Done
-- [ ] Import de `sankey-beta` funciona com erro amigavel quando invalido
+- [ ] Import de `gitGraph` funciona com erro amigavel quando invalido
 - [ ] Preview renderiza no studio sem quebrar outros tipos
 - [ ] Export SVG/PNG funciona para o tipo
 - [ ] Backend valida/persiste e responde via API

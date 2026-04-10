@@ -1,14 +1,14 @@
-﻿# CRP-017 - Suporte a Sequence Diagram
+# CRP-021 - Suporte a State Diagram
 
-**Status:** ✅ Concluido  
-**Depende de:** CRP-016  
+**Status:** [ ] Pendente  
+**Depende de:** CRP-019  
 **Estimativa:** 180 min
 
 ## Objetivo
-Adicionar suporte de ponta a ponta ao tipo de diagrama `sequenceDiagram`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
+Adicionar suporte de ponta a ponta ao tipo de diagrama `stateDiagram-v2`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
 
 ## Escopo
-- Parser/normalizacao para `sequenceDiagram`
+- Parser/normalizacao para `stateDiagram-v2`
 - Layout/render no `renderer-core` com comportamento deterministico
 - Preview no `studio-web`
 - Contratos/schemas (`shared-schemas`) para o novo tipo
@@ -22,16 +22,16 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `sequenceDiagram`, cobrin
 - Regras de UX para fallback quando recurso nao suportado
 
 ## Backend - mudancas minimas
-- Pydantic/JSON Schema aceitam o tipo `sequenceDiagram`
+- Pydantic/JSON Schema aceitam o tipo `stateDiagram-v2`
 - Endpoints de projetos/diagramas validam e armazenam metadados relevantes
 - Historico de render/export mantem rastreabilidade por tipo
 
 ## Casos minimos obrigatorios
-- participant
-- actor
-- message arrows
-- note
-- autonumber
+- states
+- transitions
+- composite states
+- choice
+- notes
 
 ## Regras obrigatorias
 1. Nao regredir `flowchart` ja suportado.
@@ -40,11 +40,11 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `sequenceDiagram`, cobrin
 4. Testes automaticos novos para parser, import, preview e export.
 
 ## Branch padrao
-`crp-017-suporte-sequence-diagram`
+`crp-019-suporte-state-diagram`
 
 ## DoD - Definition of Done
-- [x] Import de `sequenceDiagram` funciona com erro amigavel quando invalido
-- [x] Preview renderiza no studio sem quebrar outros tipos
-- [x] Export SVG/PNG funciona para o tipo
-- [x] Backend valida/persiste e responde via API
-- [x] Testes e smoke do tipo adicionados
+- [ ] Import de `stateDiagram-v2` funciona com erro amigavel quando invalido
+- [ ] Preview renderiza no studio sem quebrar outros tipos
+- [ ] Export SVG/PNG funciona para o tipo
+- [ ] Backend valida/persiste e responde via API
+- [ ] Testes e smoke do tipo adicionados

@@ -12,6 +12,7 @@ import { hydrateAuditLogFromStorage, setStudioAuditContextProvider } from './lib
 
 export default function App() {
   const importFromFileList = useStudioStore((s) => s.importFromFileList);
+  const previewFullscreen = useStudioStore((s) => s.ui.previewFullscreen);
   const [persistReady, setPersistReady] = useState(false);
 
   useEffect(() => {
@@ -53,7 +54,7 @@ export default function App() {
       <ImportSummaryBanner />
       <BatchApplyBanner />
 
-      <div className="workspace">
+      <div className={`workspace${previewFullscreen ? ' workspace--preview-full' : ''}`}>
         <DiagramList />
         <PreviewCanvas />
         <Inspector />

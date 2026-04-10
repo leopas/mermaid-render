@@ -1,14 +1,14 @@
-# CRP-020 - Suporte a Entity Relationship Diagram
+# CRP-029 - Suporte a Mindmap
 
 **Status:** [ ] Pendente  
-**Depende de:** CRP-019  
+**Depende de:** CRP-027  
 **Estimativa:** 180 min
 
 ## Objetivo
-Adicionar suporte de ponta a ponta ao tipo de diagrama `erDiagram`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
+Adicionar suporte de ponta a ponta ao tipo de diagrama `mindmap`, cobrindo import, validacao, preview, persistencia, export e historico no backend.
 
 ## Escopo
-- Parser/normalizacao para `erDiagram`
+- Parser/normalizacao para `mindmap`
 - Layout/render no `renderer-core` com comportamento deterministico
 - Preview no `studio-web`
 - Contratos/schemas (`shared-schemas`) para o novo tipo
@@ -22,16 +22,16 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `erDiagram`, cobrindo imp
 - Regras de UX para fallback quando recurso nao suportado
 
 ## Backend - mudancas minimas
-- Pydantic/JSON Schema aceitam o tipo `erDiagram`
+- Pydantic/JSON Schema aceitam o tipo `mindmap`
 - Endpoints de projetos/diagramas validam e armazenam metadados relevantes
 - Historico de render/export mantem rastreabilidade por tipo
 
 ## Casos minimos obrigatorios
-- entities
-- attributes
-- cardinality
-- labels
-- basic styling
+- hierarchy
+- basic icons
+- depth layout
+- long labels
+- themes
 
 ## Regras obrigatorias
 1. Nao regredir `flowchart` ja suportado.
@@ -40,10 +40,10 @@ Adicionar suporte de ponta a ponta ao tipo de diagrama `erDiagram`, cobrindo imp
 4. Testes automaticos novos para parser, import, preview e export.
 
 ## Branch padrao
-`crp-020-suporte-er-diagram`
+`crp-027-suporte-mindmap`
 
 ## DoD - Definition of Done
-- [ ] Import de `erDiagram` funciona com erro amigavel quando invalido
+- [ ] Import de `mindmap` funciona com erro amigavel quando invalido
 - [ ] Preview renderiza no studio sem quebrar outros tipos
 - [ ] Export SVG/PNG funciona para o tipo
 - [ ] Backend valida/persiste e responde via API
