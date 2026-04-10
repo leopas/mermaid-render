@@ -1,4 +1,4 @@
-﻿# CURSOR ? Ordem de execucao dos CRPs
+# CURSOR ? Ordem de execucao dos CRPs
 
 Este ficheiro na **raiz do repositorio** cumpre o DoD do CRP-000. Os textos completos de cada CRP estao em [`mermaid-studio-crps/`](./mermaid-studio-crps/).
 
@@ -42,6 +42,7 @@ Este ficheiro na **raiz do repositorio** cumpre o DoD do CRP-000. Os textos comp
 34. CRP-033 ? Suporte a Packet Diagram (beta)
 35. CRP-034 ? Suporte a Architecture Diagram (beta)
 36. CRP-035 ? Suporte a Kanban
+37. CRP-036 ? Roteamento de arestas no flowchart industrial
 
 ## Regra operacional
 

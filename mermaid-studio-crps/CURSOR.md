@@ -1,4 +1,4 @@
-﻿# CURSOR ? Ordem de Execucao dos CRPs
+# CURSOR ? Ordem de Execucao dos CRPs
 
 **Canonico (DoD CRP-000):** [`CURSOR.md` na raiz do repositorio](../CURSOR.md) e documentacao em [`docs/`](../docs/).
 
@@ -39,6 +39,7 @@
 34. CRP-033 ? Suporte a Packet Diagram (beta)
 35. CRP-034 ? Suporte a Architecture Diagram (beta)
 36. CRP-035 ? Suporte a Kanban
+37. CRP-036 ? Roteamento de arestas no flowchart industrial
 
 ## Regra operacional
 - Um CRP por vez.

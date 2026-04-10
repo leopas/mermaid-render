@@ -53,6 +53,7 @@ Padrao Vibecoding Industrial aplicado:
 - `CRP-033-SUPORTE-PACKET-BETA.md`
 - `CRP-034-SUPORTE-ARCHITECTURE-BETA.md`
 - `CRP-035-SUPORTE-KANBAN.md`
+- `CRP-036-ROTEAMENTO-ARESTAS-FLOWCHART.md`
 - `CURSOR.md`
 
 ## Diretriz de produto

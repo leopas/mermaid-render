@@ -2,6 +2,8 @@
  * SVG: rect, path, text, tspan.
  */
 
+import { computeEdgePathModels } from './edgePaths.js';
+
 /** @param {string} s */
 function escXml(s) {
   return String(s)
@@ -48,25 +50,6 @@ export function renderSvg(layout, theme) {
     typeof theme.edgeLabel?.stroke === 'string' ? theme.edgeLabel.stroke : '#a1a1aa';
   const edgeLabelRx = Number(theme.edgeLabel?.radius) || 8;
 
-  const isLR = layout.direction === 'LR' || layout.direction === 'RL';
-
-  /** @type {Map<string, { x: number, y: number, w: number, h: number, lines: string[], lineHeightPx?: number }>} */
-  const byId = new Map(layout.nodes.map((n) => [n.id, n]));
-
-  function anchorFrom(n) {
-    if (isLR) {
-      return { x: n.x + n.w, y: n.y + n.h / 2 };
-    }
-    return { x: n.x + n.w / 2, y: n.y + n.h };
-  }
-
-  function anchorTo(n) {
-    if (isLR) {
-      return { x: n.x, y: n.y + n.h / 2 };
-    }
-    return { x: n.x + n.w / 2, y: n.y };
-  }
-
   const parts = [];
   parts.push(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${layout.canvasW}" height="${layout.canvasH}" viewBox="0 0 ${layout.canvasW} ${layout.canvasH}">`,
@@ -79,21 +62,21 @@ export function renderSvg(layout, theme) {
   );
   parts.push(`<defs>${defs.join('')}</defs>`);
 
-  for (const e of layout.edges) {
-    const a = byId.get(e.fromId);
-    const b = byId.get(e.toId);
-    if (!a || !b) continue;
-    const p0 = anchorFrom(a);
-    const p1 = anchorTo(b);
+  const pathModels = computeEdgePathModels(layout);
+
+  for (let ei = 0; ei < layout.edges.length; ei++) {
+    const e = layout.edges[ei];
+    const pm = pathModels[ei];
+    if (!pm) continue;
     const dash = e.style === 'dashed' ? ' stroke-dasharray="6 4"' : '';
     const marker = e.style === 'dashed' ? '' : ' marker-end="url(#arrowhead)"';
     parts.push(
-      `<path d="M ${p0.x} ${p0.y} L ${p1.x} ${p1.y}" fill="none" stroke="${escXml(edgeStroke)}" stroke-width="${stroke}"${dash}${marker}/>`,
+      `<path d="${pm.d}" fill="none" stroke="${escXml(edgeStroke)}" stroke-width="${stroke}"${dash}${marker}/>`,
     );
 
     if (e.label && e.labelLayout) {
-      const mx = (p0.x + p1.x) / 2;
-      const my = (p0.y + p1.y) / 2;
+      const mx = pm.labelX;
+      const my = pm.labelY;
       const { w, h, fittedLines, lineHeightPx: elh } = e.labelLayout;
       const fs = Math.max(10, layout.metrics.edgeLabelFontPx ?? layout.metrics.bodyFontPx - 2);
       const bx = mx - w / 2;
