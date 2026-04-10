@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from datetime import datetime
 from typing import Any, Literal
@@ -11,7 +11,7 @@ from app.json_contracts import validate_override_patch, validate_template_payloa
 class DiagramBase(BaseModel):
     name: str = Field(..., max_length=512)
     source: str = ""
-    engine: Literal["industrial-flowchart"] = "industrial-flowchart"
+    engine: Literal["industrial-flowchart", "sequence-diagram"] = "industrial-flowchart"
     template_id: str | None = None
     override_patch: dict[str, Any] = Field(default_factory=dict)
     ast_hash: str | None = None

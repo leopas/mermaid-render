@@ -15,6 +15,7 @@
     "@mermaid-studio/shared-schemas": "file:../../packages/shared-schemas",
     "@mermaid-studio/template-engine": "file:../../packages/template-engine",
     "jszip": "^3.10.1",
+    "mermaid": "^11.14.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zustand": "^5.0.3"

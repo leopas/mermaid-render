@@ -28,7 +28,7 @@ export function migrateProjectRecord(rec) {
     if (!('selectedDiagramId' in project)) project.selectedDiagramId = null;
     if (!Array.isArray(project.batchSelectedIds)) project.batchSelectedIds = [];
     if (!project.ui || typeof project.ui !== 'object') {
-      project.ui = { zoom: 100, fitMode: true, showGrid: false, exportSuffix: '' };
+      project.ui = { zoom: 100, fitMode: true, showGrid: false, previewFullscreen: false, exportSuffix: '' };
     }
     meta.schemaVersion = 1;
     v = 1;

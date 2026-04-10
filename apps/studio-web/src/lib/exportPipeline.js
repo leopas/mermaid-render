@@ -1,8 +1,8 @@
 import JSZip from 'jszip';
-import { renderDiagram } from '@mermaid-studio/renderer-core';
 import { allocateExportStem, sanitizeExportStem } from './exportNaming.js';
 import { svgStringToPngBlob } from './svgToPng.js';
 import { emitStudioEvent, newTraceId, getStudioAuditContext } from './observability/index.js';
+import { renderDiagramAny } from './renderDiagramAny.js';
 
 /**
  * @typedef {{ diagramId: string, name: string, outputs: string[], durationMs: number, status: 'ok' | 'error', error?: string }} ExportReportFile
@@ -39,9 +39,10 @@ export function createEmptyExportReport() {
  * @param {number} [pngScale]
  */
 async function renderDiagramOutputs(d, format, stem, pngScale = 2) {
-  const { svg, layout } = renderDiagram({
+  const { svg, layout } = await renderDiagramAny({
     source: d.source,
-    template: d.effectiveTheme,
+    engine: d.engine,
+    effectiveTheme: d.effectiveTheme,
   });
   /** @type {string[]} */
   const outputs = [];
@@ -97,7 +98,7 @@ export async function exportDiagramsToZip(diagrams, targetIds, opts) {
     const t0 = performance.now();
     const d = diagrams.find((x) => x.id === id);
     try {
-      if (!d || d.status !== 'ready' || !d.effectiveTheme) {
+      if (!d || d.status !== 'ready') {
         throw new Error('Diagrama não está pronto');
       }
       const stem = allocateExportStem(sanitizeExportStem(d.name), suffix, usedStems);
@@ -172,8 +173,8 @@ export async function exportDiagramsToZip(diagrams, targetIds, opts) {
  * @param {object} d
  * @param {string} [suffix]
  */
-export function downloadSingleSvg(d, suffix = '') {
-  if (d.status !== 'ready' || !d.effectiveTheme) return;
+export async function downloadSingleSvg(d, suffix = '') {
+  if (d.status !== 'ready') return;
   const traceId = newTraceId();
   const projectId = getStudioAuditContext().projectId;
   emitStudioEvent('export_started', {
@@ -186,7 +187,11 @@ export function downloadSingleSvg(d, suffix = '') {
   try {
     const used = new Set();
     const stem = allocateExportStem(sanitizeExportStem(d.name), suffix, used);
-    const { svg } = renderDiagram({ source: d.source, template: d.effectiveTheme });
+    const { svg } = await renderDiagramAny({
+      source: d.source,
+      engine: d.engine,
+      effectiveTheme: d.effectiveTheme,
+    });
     const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
     triggerDownloadBlob(blob, `${stem}.svg`);
     emitStudioEvent('export_finished', {
@@ -214,7 +219,7 @@ export function downloadSingleSvg(d, suffix = '') {
  * @param {number} [pngScale]
  */
 export async function downloadSinglePng(d, suffix = '', pngScale = 2) {
-  if (d.status !== 'ready' || !d.effectiveTheme) return;
+  if (d.status !== 'ready') return;
   const traceId = newTraceId();
   const projectId = getStudioAuditContext().projectId;
   emitStudioEvent('export_started', {
@@ -228,7 +233,11 @@ export async function downloadSinglePng(d, suffix = '', pngScale = 2) {
   try {
     const used = new Set();
     const stem = allocateExportStem(sanitizeExportStem(d.name), suffix, used);
-    const { svg, layout } = renderDiagram({ source: d.source, template: d.effectiveTheme });
+    const { svg, layout } = await renderDiagramAny({
+      source: d.source,
+      engine: d.engine,
+      effectiveTheme: d.effectiveTheme,
+    });
     const blob = await svgStringToPngBlob(svg, layout, pngScale);
     triggerDownloadBlob(blob, `${stem}.png`);
     emitStudioEvent('export_finished', {

@@ -49,11 +49,14 @@ export const useStudioStore = create((set, get) => ({
     zoom: 100,
     fitMode: true,
     showGrid: false,
+    previewFullscreen: false,
     /** Sufixo opcional nos nomes exportados (ex.: preset, sprint). */
     exportSuffix: '',
   },
 
-  setUi: (/** @type {Partial<{ zoom: number, fitMode: boolean, showGrid: boolean }>} */ patch) =>
+  setUi: (
+    /** @type {Partial<{ zoom: number, fitMode: boolean, showGrid: boolean, previewFullscreen: boolean, exportSuffix: string }>} */ patch
+  ) =>
     set((s) => ({ ui: { ...s.ui, ...patch } })),
 
   selectDiagram: (id) => set({ selectedDiagramId: id }),
